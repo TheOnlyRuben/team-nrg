@@ -22,7 +22,7 @@
 <meta name="twitter:title" content="Team NRG">
 <meta name="twitter:description" content="Pronounced energy. Powered by wafels and fries.">
 <meta name="twitter:image" content="https://team-nrg.com/og.png">
-<meta name="claude:search" content="A playful hackathon team website for team NRG, pronounced energy. Three pixel-art teammates wander around a tiny late-night office; visitors feed them wafels, fries or energy drinks to keep the team battery up and click them for quotes. Also has joke team profiles, the six rules of wafel-driven development, a tongue-in-cheek scouting report on two rival teams and a short FAQ, in a clean modern style. Opens with a big NRG splash screen that splits open, has hazard tape warning off rivals, an intruder alarm for rival teams and Santa or the bosses occasionally wandering through the office.">
+<meta name="claude:search" content="A playful hackathon team website for team NRG, pronounced energy. Three pixel-art teammates wander around a tiny late-night office; visitors feed them wafels or fries to keep the team battery up and click them for quotes. Also has joke team profiles and a tongue-in-cheek scoreboard against two rival teams, in a clean modern style. Opens with a big NRG splash screen that splits open, has hazard tape warning off rivals, an intruder alarm for rival teams and Santa or the bosses occasionally wandering through the office.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -84,11 +84,11 @@ nav .wrap{display:flex;align-items:center;gap:16px;min-height:64px}
 .links{margin-left:auto;display:flex;gap:4px;overflow-x:auto}
 .links a{color:var(--soft);text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500;flex:none}
 .links a:hover{color:var(--ink);background:var(--tile)}
-@media(max-width:640px){nav{position:static}.links a:nth-child(-n+2){display:none}}
+@media(max-width:640px){nav{position:static}}
 </style>
 <nav><div class="wrap">
   <a class="logo" href="#top"><span class="bolt"><svg viewBox="0 0 10 16" width="10" height="16" aria-hidden="true"><path d="M6 0 0 9h4l-1 7 7-10H6z" fill="currentColor"/></svg></span>NRG</a>
-  <div class="links"><a href="#team">Team</a><a href="#method">How we work</a><a href="#rivals">Competition</a><a href="#faq">FAQ</a></div>
+  <div class="links"><a href="#team">Team</a><a href="#rivals">Competition</a></div>
 </div></nav>
 
 <style>
@@ -151,7 +151,6 @@ nav .wrap{display:flex;align-items:center;gap:16px;min-height:64px}
 .btn.alt{background:var(--p);color:#fff}
 .btn:hover{filter:brightness(.95)}
 .btn:active{transform:scale(.97)}
-#status{width:100%;margin:0;color:var(--soft);font-size:15px}
 </style>
 <header class="hero"><div class="wrap">
   <div class="intro">
@@ -177,8 +176,6 @@ nav .wrap{display:flex;align-items:center;gap:16px;min-height:64px}
     <div class="bat"><span>Team battery</span><div class="cell" role="meter" aria-label="Team energy" aria-valuemin="0" aria-valuemax="100" id="meter"><div id="lvl"></div></div><span id="pct">100%</span></div>
     <button class="btn" id="feed">Throw a wafel</button>
     <button class="btn" id="fries">Throw fries</button>
-    <button class="btn alt" id="drink">Energy drink</button>
-    <p id="status">Fully charged. Dangerously optimistic.</p>
   </div>
 </div></header>
 
@@ -210,48 +207,23 @@ nav .wrap{display:flex;align-items:center;gap:16px;min-height:64px}
   <div id="cards"></div>
 </div></section>
 
-<style>
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
-.step{background:var(--tile);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:10px}
-.step h3{font-size:24px}
-.step p{margin:0;color:var(--soft);flex:1}
-.step blockquote{margin:6px 0 0;padding-left:12px;border-left:3px solid var(--p);font-size:15px;line-height:1.4}
-.step blockquote q{font-weight:600}
-.step blockquote cite{display:block;font-style:normal;color:var(--soft);font-size:13px;margin-top:2px}
-.step.hot{background:var(--p);color:#fff}
-.step.hot p,.step.hot cite{color:#fff;opacity:.85}
-.step.hot blockquote{border-color:#fff}
-</style>
-<section id="method"><div class="wrap">
-  <h2>How we work</h2>
-  <p class="sub">Wafel Driven Development: six rules we live by. Mostly at 3 AM.</p>
-  <div class="steps" id="steps"></div>
-</div></section>
 
 <style>
-.rv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
-.rc{border:1px solid var(--rule);border-radius:20px;padding:24px;display:grid;gap:14px;align-content:start}
-.rc.us{background:#111;color:#fff;border-color:#111}
-:root[data-theme=dark] .rc.us{background:var(--y);color:#111;border-color:var(--y)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .rc.us{background:var(--y);color:#111;border-color:var(--y)}}
-.rc .k{font-size:14px;color:var(--soft)}
-.rc.us .k{color:inherit;opacity:.7}
-.rc .n{font-size:48px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
-.rc h3{font-size:22px}
-.rc i{display:block;height:6px;border-radius:99px;background:var(--rule);overflow:hidden}
-.rc.us i{background:#ffffff33}
-.rc u{display:block;height:100%;background:var(--p);border-radius:99px}
-.rc.us u{background:var(--y)}
-:root[data-theme=dark] .rc.us u{background:#111}:root[data-theme=dark] .rc.us i{background:#0002}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .rc.us u{background:#111}:root:not([data-theme=light]) .rc.us i{background:#0002}}
-.rc ul{margin:0;padding-left:18px;display:grid;gap:6px}
-.small{font-size:14px;color:var(--soft);margin:18px 0 0}
+.board2{display:grid;gap:12px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;align-items:center;border:1px solid var(--rule);border-radius:18px;padding:18px 22px}
+.row2 h3{font-size:20px}
+.row2 .n{font-size:40px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;grid-row:span 2}
+.row2 p{margin:0;color:var(--soft);font-size:15px}
+.row2 i{grid-column:1/-1;display:block;height:6px;border-radius:99px;background:var(--rule);overflow:hidden}
+.row2 u{display:block;height:100%;border-radius:99px;background:var(--p)}
+.row2.us{background:#111;color:#fff;border-color:#111}
+.row2.us p{color:#fff;opacity:.75}.row2.us i{background:#ffffff26}.row2.us u{background:linear-gradient(90deg,var(--p),var(--y))}
+.row2.us .n{color:var(--y)}
 </style>
 <section id="rivals"><div class="wrap">
   <h2>The competition</h2>
-  <p class="sub">Two teams stand between us and glory. With respect, and some wafel crumbs on our shirts, here is the scouting report.</p>
-  <div class="rv" id="rv"></div>
-  <p class="small">Odds calculated by us, so completely unbiased.</p>
+  <p class="sub">Chances of winning, calculated by us. Completely unbiased.</p>
+  <div class="board2" id="rv"></div>
   <div class="idcheck">
     <div><h3>Security check</h3><p>Are you on another team? Please identify yourself.</p></div>
     <div class="idb"><button class="btn" data-who="santa">I'm Santa Coming to Town</button><button class="btn" data-who="boss">I'm Team Boss</button></div>
@@ -288,30 +260,6 @@ body.shake{animation:bodyshake .5s linear}
   </div>
 </div>
 
-<style>
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:48px}
-.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-.chip{border:1px solid var(--rule);padding:8px 14px;border-radius:99px;font-weight:500}
-.chip span{color:var(--soft);font-weight:400}
-#qa{margin-top:16px}
-details{border-bottom:1px solid var(--rule);padding:16px 0}
-summary{font-weight:600;font-size:18px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";color:var(--soft);font-size:22px;line-height:1}
-details[open] summary::after{content:"−"}
-details p{margin:8px 0 0;color:var(--soft)}
-</style>
-<section id="faq"><div class="wrap two">
-  <div>
-    <h2>Tech stack</h2>
-    <p class="sub" style="margin-bottom:0">Carefully chosen after zero minutes of research.</p>
-    <div class="chips" id="chips"></div>
-  </div>
-  <div>
-    <h2>FAQ</h2>
-    <div id="qa"></div>
-  </div>
-</div></section>
 
 <style>
 footer{margin-top:96px;border-top:1px solid var(--rule);padding:28px 0;color:var(--soft);font-size:15px}
@@ -352,29 +300,20 @@ const SPRITES={
 };
 const TEAM=[
  {id:'ruben',name:'Ruben',bio:'Says "it works on my machine" with a smile so big you almost believe him. Has never checked another machine.',head:'messy',body:'tee',hair:'#7a4a2c',skin:'#f1c7a8',beard:'#8a5a3a',shirt:'#151515',pants:'#2b3a67',
-  stats:[['Optimism',96],['Wafels consumed',88],['Commit messages over three words',4]],
+  stats:[['Wafels consumed',88]],
   quotes:['It works on my machine.','Small change, won\'t break anything.','Who wants a wafel?','We\'ll fix it in post.','Santa is coming to town. We are coming for first place.']},
  {id:'garima',name:'Garima',bio:'The only one with actual energy. Has not taken the green hat off since kick-off. Favourite word: slay.',head:'hat',body:'long',hair:'#141010',skin:'#b97a55',hat:'#2f9e57',lips:'#c0392b',ring:'#e5c07b',shirt:'#151515',pants:'#2a2a2a',
-  stats:[['Sentences ending in "slay"',100],['Times saved the demo',100],['Patience left at 3 AM',12]],
+  stats:[['Sentences ending in "slay"',100]],
   quotes:['Slay.','Did anyone read the docs?','That\'s not a bug. That\'s three bugs.','Pushed the fix. Slay.','The hat stays on.','Team Boss can\'t fire all of us.','Slay, but make it compile.']},
  {id:'nick',name:'Nick',bio:'Showed up to a hackathon in a suit and tie. Brings the hype, the pitch and one more feature, ten minutes before the deadline.',head:'glasses',body:'suit',hair:'#5a3a22',skin:'#f0c4a4',beard:'#7a5236',shirt:'#1f2a4a',collar:'#e8eef8',tie:'#3d66c4',pants:'#1f2a4a',
-  stats:[['Hype generated',100],['Exceptions thrown',91],['Overdressed',100]],
+  stats:[['Overdressed',100]],
   quotes:['Raise the roof!','What if we add AI?','I\'ll present, you code.','I dressed for the demo, not the coding.','Ho ho NO, Santa.']}
 ];
-const STEPS=[
- ['Think big','We pick an idea. It is three startups in a trench coat.',0,'This is a billion-dollar idea.','Nick'],
- ['Then think bigger','Nick adds AI. Ruben adds blockchain. Garima adds a sigh.',0,'What if it also does payments?','Ruben'],
- ['Divide and conquer','Garima writes the code. Ruben writes the README. Nick writes the pitch.',0,'Slay. Now who touched my branch?','Garima'],
- ['When in doubt, wafel','Nothing works. We throw a wafel at the problem. It helps every time.',1,'Have we tried turning it off and on again?','Ruben'],
- ['Kill your darlings','Blockchain goes. AI stays, because it is in the slide title.',0,'Blockchain was never really the vision.','Nick'],
- ['Ship it','It works on exactly one laptop. Ruben\'s. So we bring Ruben\'s laptop.',0,'Slay.','Garima']];
 const RIVALS=[
- {name:'Santa Coming to Town',k:'Chance of beating us',n:2,pts:['They make a list and check it twice. We push straight to main.','Their real deadline is the 25th. Ours is tomorrow morning.','Strong delivery record, but only one night a year.']},
- {name:'Team Boss',k:'Chance of beating us',n:3,pts:['Three founders. They still have to read the docs like everyone else.','They own the company. We plan to own the leaderboard.','Can they fire us for winning? Asking for a friend.']},
- {name:'NRG',k:'Chance of winning',n:95,us:1,pts:['Fuelled by wafels, not reindeer or equity.','The demo works. On Ruben\'s machine.','The other 5%: battery runs out mid-demo.']}
+ {name:'NRG',n:95,us:1,line:'The other 5%: battery runs out mid-demo.'},
+ {name:'Team Boss',n:3,line:'They own the company. We plan to own the leaderboard.'},
+ {name:'Santa Coming to Town',n:2,line:'Strong delivery record, but only one night a year.'}
 ];
-const CHIPS=[['Wafels','Liège'],['Fries','met mayo'],['Energy drinks','unlimited'],['Stack Overflow','primary source'],['Ctrl+Z','load-bearing']];
-const QA=[['Is it pronounced N-R-G?','No. Energy. We will correct you, with energy.'],['What are you building?','Yes.'],['Will it work at the demo?','It works on Ruben\'s machine.'],['Do you have a backup plan?','Garima.'],['Who are you up against?','Santa Coming to Town and Team Boss. See the scouting report above.']];
 
 function paint(cv,rows,pal){cv.width=rows[0].length;cv.height=rows.length;const c=cv.getContext('2d');c.clearRect(0,0,cv.width,cv.height);rows.forEach((r,y)=>{for(let x=0;x<r.length;x++){const k=r[x];if(pal[k]){c.fillStyle=pal[k];c.fillRect(x,y,1,1)}}})}
 const rowsOf=(t,f)=>[...HEADS[t.head],...BODIES[t.body],...LEGS[f]];
@@ -392,10 +331,8 @@ document.getElementById('cards').innerHTML=TEAM.map(t=>`<article class="card" id
  <div>${t.stats.map(([k,v])=>`<div class="st"><span>${k}</span><b>${v}%</b><i><u style="width:${v}%"></u></i></div>`).join('')}</div>
 </article>`).join('');
 TEAM.forEach(t=>paint(document.querySelector(`#c-${t.id} canvas`),rowsOf(t,0),palOf(t)));
-document.getElementById('steps').innerHTML=STEPS.map(([h,p,hot,q,who])=>`<div class="step${hot?' hot':''}"><h3>${h}</h3><p>${p}</p><blockquote><q>${q}</q><cite>${who}</cite></blockquote></div>`).join('');
-document.getElementById('rv').innerHTML=RIVALS.map(r=>`<article class="rc${r.us?' us':''}"><h3>${r.name}</h3><div><div class="n">${r.n}%</div><div class="k">${r.k}</div></div><i><u style="width:${r.n}%"></u></i><ul>${r.pts.map(p=>`<li>${p}</li>`).join('')}</ul></article>`).join('');
-document.getElementById('chips').innerHTML=CHIPS.map(([a,b])=>`<span class="chip">${a} <span>· ${b}</span></span>`).join('');
-document.getElementById('qa').innerHTML=QA.map(([q,a],i)=>`<details${i?'':' open'}><summary>${q}</summary><p>${a}</p></details>`).join('');
+
+document.getElementById('rv').innerHTML=RIVALS.map(r=>`<div class="row2${r.us?' us':''}"><h3>${r.name}</h3><div class="n">${r.n}%</div><p>${r.line}</p><i><u style="width:${r.n}%"></u></i></div>`).join('');
 
 /* stage */
 const stage=document.getElementById('stage');
@@ -414,7 +351,7 @@ const say=(d,txt,s=2.6)=>{d.bub.textContent=txt;d.bub.classList.add('on');d.bt=s
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 
 let energy=100,jitter=0,wafel=null,chat=3,last=performance.now(),bucket=-1;
-const lvl=document.getElementById('lvl'),pct=document.getElementById('pct'),status=document.getElementById('status'),meter=document.getElementById('meter');
+const lvl=document.getElementById('lvl'),pct=document.getElementById('pct'),meter=document.getElementById('meter');
 const MSG=[[70,'Fully charged. Dangerously optimistic.'],[40,'Stable. Someone just said "quick refactor".'],[15,'Low battery. Typing in lowercase.'],[0.01,'Critical. Considering a career in farming.'],[-1,'Asleep on the floor. Please insert wafel or fries.']];
 const LOW=['need… wafel…','is it 9 AM yet?','my code is compiling. so am I.','five more minutes…'];
 const HYPER=['I CAN HEAR COLOURS','LET\'S REWRITE IT IN RUST','SLEEP IS A BUG','I TYPED 900 WPM','WHO TURNED UP THE FPS'];
@@ -422,7 +359,7 @@ const HYPER=['I CAN HEAR COLOURS','LET\'S REWRITE IT IN RUST','SLEEP IS A BUG','
 function ui(){
  const p=Math.round(energy);lvl.style.width=p+'%';lvl.style.setProperty('--bw',(p?10000/p:100)+'%');pct.textContent=p+'%';meter.setAttribute('aria-valuenow',p);
  lvl.style.opacity=energy>20?1:.55+.45*Math.abs(Math.sin(performance.now()/250));
- const b=MSG.findIndex(([m])=>energy>=m);if(b!==bucket){bucket=b;status.textContent=MSG[b][1]}
+ 
 }
 function eat(d){
  const f=FOOD[wafel.kind];energy=Math.min(100,energy+f.gain);wafel.el.remove();wafel=null;
@@ -526,10 +463,6 @@ const drop=kind=>{
 };
 document.getElementById('feed').addEventListener('click',()=>drop('wafel'));
 document.getElementById('fries').addEventListener('click',()=>drop('fries'));
-document.getElementById('drink').addEventListener('click',()=>{
- wake();energy=Math.min(100,energy+40);jitter=6;
- const lines=[...HYPER].sort(()=>Math.random()-.5);dudes.forEach((d,i)=>say(d,lines[i],2.4));
-});
 dudes.forEach(d=>{
  const talk=()=>say(d,energy<=0?'zzz… merge conflict… zzz':jitter>0?rnd(HYPER):energy<25?rnd(LOW):rnd(d.t.quotes),3);
  d.el.addEventListener('click',talk);
