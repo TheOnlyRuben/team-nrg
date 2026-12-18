@@ -212,7 +212,7 @@ nav .wrap{display:flex;align-items:center;gap:16px;min-height:64px}
 
 <style>
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:28px 20px;position:relative}
-.step{position:relative;padding-top:30px}
+.step{position:relative;padding-top:30px;display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:0;align-content:start}
 .step::before{content:"";position:absolute;top:7px;left:0;right:-20px;height:2px;background:var(--rule)}
 .step:last-child::before{right:0}
 .step::after{content:"";position:absolute;top:0;left:0;width:16px;height:16px;border-radius:50%;background:var(--ink)}
@@ -220,6 +220,17 @@ nav .wrap{display:flex;align-items:center;gap:16px;min-height:64px}
 .step .t{font-size:14px;font-weight:600;color:var(--soft)}
 .step h3{font-size:22px;margin:4px 0 6px}
 .step p{margin:0;color:var(--soft)}
+.step .mb{margin-top:14px;display:grid;gap:5px;font-size:13px;color:var(--soft)}
+.step .mb i{display:block;height:6px;border-radius:99px;background:var(--rule);overflow:hidden}
+.step .mb u{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--p),var(--y))}
+.step .mb.low u{background:var(--r)}
+.step .mb.low b{color:var(--r)}
+.step .mb.over i{box-shadow:0 0 0 2px var(--y)}
+.step .mb.over b{color:var(--pk)}
+.step .mb b{color:var(--ink);font-weight:700}
+.step blockquote{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:var(--tile);font-size:14px;line-height:1.4}
+.step blockquote q{font-weight:600}
+.step blockquote cite{display:block;font-style:normal;color:var(--soft);font-size:12px;margin-top:4px}
 </style>
 <section id="method"><div class="wrap">
   <h2>How we work</h2>
@@ -353,14 +364,20 @@ const TEAM=[
  {id:'ruben',name:'Ruben',bio:'Says "it works on my machine" with a smile so big you almost believe him. Has never checked another machine.',head:'messy',body:'tee',hair:'#7a4a2c',skin:'#f1c7a8',beard:'#8a5a3a',shirt:'#151515',pants:'#2b3a67',
   stats:[['Optimism',96],['Wafels consumed',88],['Commit messages over three words',4]],
   quotes:['It works on my machine.','Small change, won\'t break anything.','Who wants a wafel?','We\'ll fix it in post.','Santa is coming to town. We are coming for first place.']},
- {id:'garima',name:'Garima',bio:'The only one with actual energy. Has not taken the green hat off since kick-off. Nobody dares ask.',head:'hat',body:'long',hair:'#141010',skin:'#b97a55',hat:'#2f9e57',lips:'#c0392b',ring:'#e5c07b',shirt:'#151515',pants:'#2a2a2a',
-  stats:[['Bugs found',97],['Times saved the demo',100],['Patience left at 3 AM',12]],
-  quotes:['Did anyone read the docs?','That\'s not a bug. That\'s three bugs.','I already pushed the fix.','The hat stays on.','Team Boss can\'t fire all of us.']},
+ {id:'garima',name:'Garima',bio:'The only one with actual energy. Has not taken the green hat off since kick-off. Favourite word: slay.',head:'hat',body:'long',hair:'#141010',skin:'#b97a55',hat:'#2f9e57',lips:'#c0392b',ring:'#e5c07b',shirt:'#151515',pants:'#2a2a2a',
+  stats:[['Sentences ending in "slay"',100],['Times saved the demo',100],['Patience left at 3 AM',12]],
+  quotes:['Slay.','Did anyone read the docs?','That\'s not a bug. That\'s three bugs.','Pushed the fix. Slay.','The hat stays on.','Team Boss can\'t fire all of us.','Slay, but make it compile.']},
  {id:'nick',name:'Nick',bio:'Showed up to a hackathon in a suit and tie. Brings the hype, the pitch and one more feature, ten minutes before the deadline.',head:'glasses',body:'suit',hair:'#5a3a22',skin:'#f0c4a4',beard:'#7a5236',shirt:'#1f2a4a',collar:'#e8eef8',tie:'#3d66c4',pants:'#1f2a4a',
   stats:[['Hype generated',100],['Exceptions thrown',91],['Overdressed',100]],
   quotes:['Raise the roof!','What if we add AI?','I\'ll present, you code.','I dressed for the demo, not the coding.','Ho ho NO, Santa.']}
 ];
-const STEPS=[['Hour 0','Ideate','We pick an idea. It is three startups in a trench coat.'],['Hour 1','Overscope','Nick adds AI. Ruben adds blockchain. Garima adds a sigh.'],['Hour 4','Build','Garima writes the code. Ruben writes the README. Nick writes the pitch.'],['Hour 9','Panic','Nothing works. We throw a wafel at the problem. It helps.',1],['Hour 12','Cut scope','Blockchain goes. AI stays, because it is in the slide title.'],['Last minute','Ship','It works on exactly one laptop. Ruben\'s. We bring Ruben\'s laptop.']];
+const STEPS=[
+ ['Hour 0','Ideate','We pick an idea. It is three startups in a trench coat.',0,100,'Unstoppable','This is a billion-dollar idea.','Nick'],
+ ['Hour 1','Overscope','Nick adds AI. Ruben adds blockchain. Garima adds a sigh.',0,92,'Visionary','What if it also does payments?','Ruben'],
+ ['Hour 4','Build','Garima writes the code. Ruben writes the README. Nick writes the pitch.',0,65,'Typing loudly','Slay. Now who touched my branch?','Garima'],
+ ['Hour 9','Panic','Nothing works. We throw a wafel at the problem. It helps.',1,6,'Staring at a wall','Have we tried turning it off and on again?','Ruben'],
+ ['Hour 12','Cut scope','Blockchain goes. AI stays, because it is in the slide title.',0,45,'In denial','Blockchain was never really the vision.','Nick'],
+ ['Last minute','Ship','It works on exactly one laptop. Ruben\'s. We bring Ruben\'s laptop.',0,200,'Adrenaline','Slay.','Garima']];
 const RIVALS=[
  {name:'Santa Coming to Town',k:'Chance of beating us',n:2,pts:['They make a list and check it twice. We push straight to main.','Their real deadline is the 25th. Ours is tomorrow morning.','Strong delivery record, but only one night a year.']},
  {name:'Team Boss',k:'Chance of beating us',n:3,pts:['Three founders. They still have to read the docs like everyone else.','They own the company. We plan to own the leaderboard.','Can they fire us for winning? Asking for a friend.']},
@@ -385,7 +402,7 @@ document.getElementById('cards').innerHTML=TEAM.map(t=>`<article class="card" id
  <div>${t.stats.map(([k,v])=>`<div class="st"><span>${k}</span><b>${v}%</b><i><u style="width:${v}%"></u></i></div>`).join('')}</div>
 </article>`).join('');
 TEAM.forEach(t=>paint(document.querySelector(`#c-${t.id} canvas`),rowsOf(t,0),palOf(t)));
-document.getElementById('steps').innerHTML=STEPS.map(([t,h,p,hot])=>`<div class="step${hot?' hot':''}"><span class="t">${t}</span><h3>${h}</h3><p>${p}</p></div>`).join('');
+document.getElementById('steps').innerHTML=STEPS.map(([t,h,p,hot,n,mood,q,who])=>`<div class="step${hot?' hot':''}"><span class="t">${t}</span><h3>${h}</h3><p>${p}</p><div class="mb${n<20?' low':''}${n>100?' over':''}"><span><b>NRG ${n}%</b> · ${mood}</span><i><u style="width:${Math.min(n,100)}%"></u></i></div><blockquote><q>${q}</q><cite>${who}</cite></blockquote></div>`).join('');
 document.getElementById('rv').innerHTML=RIVALS.map(r=>`<article class="rc${r.us?' us':''}"><h3>${r.name}</h3><div><div class="n">${r.n}%</div><div class="k">${r.k}</div></div><i><u style="width:${r.n}%"></u></i><ul>${r.pts.map(p=>`<li>${p}</li>`).join('')}</ul></article>`).join('');
 document.getElementById('chips').innerHTML=CHIPS.map(([a,b])=>`<span class="chip">${a} <span>· ${b}</span></span>`).join('');
 document.getElementById('qa').innerHTML=QA.map(([q,a],i)=>`<details${i?'':' open'}><summary>${q}</summary><p>${a}</p></details>`).join('');
