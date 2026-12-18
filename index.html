@@ -22,7 +22,7 @@
 <meta name="twitter:title" content="Team NRG">
 <meta name="twitter:description" content="Pronounced energy. Powered by wafels and fries.">
 <meta name="twitter:image" content="https://team-nrg.com/og-v2.png">
-<meta name="claude:search" content="A playful hackathon team website for team NRG, pronounced energy. Three pixel-art teammates wander around a tiny late-night office; visitors feed them wafels, fries or energy drinks to keep the team battery up and click them for quotes. Also has joke team profiles, the three rules of wafel-driven development, a tongue-in-cheek scouting report on two rival teams and a short FAQ, in a clean modern style. Opens with a big NRG splash screen that splits open, has a party mode with confetti and a disco ball previewing the victory, has hazard tape warning off rivals, an intruder alarm for rival teams and Santa or the bosses occasionally wandering through the office.">
+<meta name="claude:search" content="A playful hackathon team website for team NRG, pronounced energy. Three pixel-art teammates wander around a tiny late-night office; visitors feed them wafels, fries or energy drinks to keep the team battery up and click them for quotes. Also has joke team profiles, three rules for how we work, a tongue-in-cheek scouting report on two rival teams and a short FAQ, in a clean modern style. Opens with a big NRG splash screen that splits open, has a party mode with confetti and a disco ball previewing the victory, has hazard tape warning off rivals, an intruder alarm for rival teams and Santa or the bosses occasionally wandering through the office.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -120,7 +120,7 @@ nav .wrap{display:flex;align-items:center;gap:16px;min-height:64px}
 .win::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:4px;margin-left:-2px;background:#8d93a6}
 .win canvas{position:absolute;left:0;bottom:0;width:100%;height:100%}
 .poster{position:absolute;top:9%;right:21%;width:clamp(86px,11%,120px);background:#f6f6f2;color:#111;border-radius:3px;padding:6px 6px 8px;text-align:center;font:700 10px/1.2 "Rubik",sans-serif;box-shadow:0 0 0 3px #ff3fa4}
-.poster canvas{width:56px;height:42px;display:block;margin:4px auto}
+.poster canvas{width:30px;height:42px;display:block;margin:4px auto}
 .poster span{display:block;font-weight:500;font-size:9px;color:#555}
 @media(max-width:700px){.win,.poster,.board{display:none}}
 .desk i{position:absolute;left:0;right:0;top:20px;height:12px;background:#6b4423;border-bottom:4px solid #4a2e16}
@@ -185,7 +185,7 @@ body.party #partybar{display:flex}
     <div class="sign" id="sign">NRG HQ</div>
     <div class="disco" aria-hidden="true"></div>
     <div class="lights" aria-hidden="true"></div>
-    <div class="poster">Employee of the month<canvas data-sprite="wafel"></canvas><span>The wafel. Again.</span></div>
+    <div class="poster">Employee of the month<canvas data-sprite="coffee"></canvas><span>The coffee machine. Again.</span></div>
     <div class="deco coffee"><b>FUEL</b><canvas data-sprite="coffee"></canvas></div>
     <div class="deco desk"><i></i><canvas data-sprite="laptop"></canvas></div>
     <div class="deco chair c1"><canvas data-sprite="chair"></canvas></div>
@@ -246,7 +246,7 @@ body.party #partybar{display:flex}
 </style>
 <section id="method"><div class="wrap">
   <h2>How we work</h2>
-  <p class="sub">Wafel Driven Development. Three rules, zero exceptions.</p>
+  <p class="sub">Three rules, zero exceptions.</p>
   <div class="steps" id="steps"></div>
 </div></section>
 
@@ -271,7 +271,7 @@ body.party #partybar{display:flex}
 </style>
 <section id="rivals"><div class="wrap">
   <h2>The competition</h2>
-  <p class="sub">Two teams stand between us and glory. With respect, and some wafel crumbs on our shirts, here is the scouting report.</p>
+  <p class="sub">Two teams stand between us and glory. With respect, here is the scouting report.</p>
   <div class="rv" id="rv"></div>
   <p class="small">Odds calculated by us, so completely unbiased. <button class="linkbtn" id="tease">Preview our victory party →</button></p>
   <div class="idcheck">
@@ -376,8 +376,8 @@ const SPRITES={
 };
 const TEAM=[
  {id:'ruben',name:'Ruben',bio:'Says "it works on my machine" with a smile so big you almost believe him. Has never checked another machine.',head:'messy',body:'tee',hair:'#7a4a2c',skin:'#f1c7a8',beard:'#8a5a3a',shirt:'#151515',pants:'#2b3a67',
-  stats:[['Optimism',96],['Wafels consumed',88],['Commit messages over three words',4]],
-  quotes:['It works on my machine.','Small change, won\'t break anything.','Who wants a wafel?','We\'ll fix it in post.','Santa is coming to town. We are coming for first place.']},
+  stats:[['Optimism',96],['Bugs blamed on the Wi-Fi',88],['Commit messages over three words',4]],
+  quotes:['It works on my machine.','Small change, won\'t break anything.','Who wants fries?','We\'ll fix it in post.','Santa is coming to town. We are coming for first place.']},
  {id:'garima',name:'Garima',bio:'The only one with actual energy. Has not taken the green hat off since kick-off. Favourite word: slay.',head:'hat',body:'long',hair:'#141010',skin:'#b97a55',hat:'#2f9e57',lips:'#c0392b',ring:'#e5c07b',shirt:'#151515',pants:'#2a2a2a',
   stats:[['Sentences ending in "slay"',100],['Times saved the demo',100],['Patience left at 3 AM',12]],
   quotes:['Slay.','Did anyone read the docs?','That\'s not a bug. That\'s three bugs.','Pushed the fix. Slay.','The hat stays on.','Team Boss can\'t fire all of us.','Slay, but make it compile.']},
@@ -392,9 +392,9 @@ const STEPS=[
 const RIVALS=[
  {name:'Santa Coming to Town',k:'Chance of beating us',n:2,pts:['They make a list and check it twice. We push straight to main.','Their real deadline is the 25th. Ours is tomorrow morning.','Strong delivery record, but only one night a year.']},
  {name:'Team Boss',k:'Chance of beating us',n:3,pts:['Three founders. They still have to read the docs like everyone else.','They own the company. We plan to own the leaderboard.','Can they fire us for winning? Asking for a friend.']},
- {name:'NRG',k:'Chance of winning',n:95,us:1,pts:['Fuelled by wafels, not reindeer or equity.','The demo works. On Ruben\'s machine.','The other 5%: battery runs out mid-demo.']}
+ {name:'NRG',k:'Chance of winning',n:95,us:1,pts:['Fuelled by fries, not reindeer or equity.','The demo works. On Ruben\'s machine.','The other 5%: battery runs out mid-demo.']}
 ];
-const CHIPS=[['Wafels','Liège'],['Fries','met mayo'],['Energy drinks','unlimited'],['Stack Overflow','primary source'],['Ctrl+Z','load-bearing']];
+const CHIPS=[['Fries','met mayo'],['Energy drinks','unlimited'],['Stack Overflow','primary source'],['Ctrl+Z','load-bearing']];
 const QA=[['Is it pronounced N-R-G?','No. Energy. We will correct you, with energy.'],['What are you building?','Yes.'],['Will it work at the demo?','It works on Ruben\'s machine.'],['Do you have a backup plan?','Garima.'],['Who are you up against?','Santa Coming to Town and Team Boss. See the scouting report above.']];
 
 function paint(cv,rows,pal){cv.width=rows[0].length;cv.height=rows.length;const c=cv.getContext('2d');c.clearRect(0,0,cv.width,cv.height);rows.forEach((r,y)=>{for(let x=0;x<r.length;x++){const k=r[x];if(pal[k]){c.fillStyle=pal[k];c.fillRect(x,y,1,1)}}})}
@@ -436,8 +436,8 @@ const rnd=a=>a[Math.floor(Math.random()*a.length)];
 
 let energy=100,jitter=0,wafel=null,chat=3,last=performance.now(),bucket=-1;
 const lvl=document.getElementById('lvl'),pct=document.getElementById('pct'),status=document.getElementById('status'),meter=document.getElementById('meter');
-const MSG=[[70,'Fully charged. Dangerously optimistic.'],[40,'Stable. Someone just said "quick refactor".'],[15,'Low battery. Typing in lowercase.'],[0.01,'Critical. Considering a career in farming.'],[-1,'Asleep on the floor. Please insert wafel or fries.']];
-const LOW=['need… wafel…','is it 9 AM yet?','my code is compiling. so am I.','five more minutes…'];
+const MSG=[[70,'Fully charged. Dangerously optimistic.'],[40,'Stable. Someone just said "quick refactor".'],[15,'Low battery. Typing in lowercase.'],[0.01,'Critical. Considering a career in farming.'],[-1,'Asleep on the floor. Please insert snacks.']];
+const LOW=['need… fries…','is it 9 AM yet?','my code is compiling. so am I.','five more minutes…'];
 const HYPER=['I CAN HEAR COLOURS','LET\'S REWRITE IT IN RUST','SLEEP IS A BUG','I TYPED 900 WPM','WHO TURNED UP THE FPS'];
 
 function ui(){
@@ -498,7 +498,7 @@ function spawn(kind){
   const v=visitors[0];say(v,'Love the energy.',3);
  }
  const awake=dudes.filter(()=>energy>0);
- setTimeout(()=>{if(energy<=0)return;const lines=kind==='santa'?['SPY!','Is that… Santa?','He is checking our list!']:['LOOK BUSY!','Act natural.','Hide the wafels!'];dudes.forEach((d,i)=>say(d,lines[i%3],2.4))},kind==='santa'?1400:600);
+ setTimeout(()=>{if(energy<=0)return;const lines=kind==='santa'?['SPY!','Is that… Santa?','He is checking our list!']:['LOOK BUSY!','Act natural.','Hide the snacks!'];dudes.forEach((d,i)=>say(d,lines[i%3],2.4))},kind==='santa'?1400:600);
 }
 function flee(v){if(v.kind==='santa'){v.vx=260;v.wait=0;v.stop=null;say(v,'ho ho NO',1.6)}}
 function stepVisitors(dt){
@@ -509,7 +509,7 @@ function stepVisitors(dt){
   if(v.vx===0&&v.wait>0){v.wait-=dt;if(v.wait<=0){v.vx=200;say(v,'ho ho NO',1.4)}}
   if(v.vx!==0){v.x+=v.vx*dt;v.ft+=dt*Math.abs(v.vx)/40;if(v.ft>.17){v.ft=0;v.f^=1;paint(v.cv,rowsOf(v.t,v.f),palOf(v.t))}}
   if(v.kind==='boss'&&v===visitors[1]&&v.x>b.W*.45&&!v.said){v.said=1;say(v,'Is this billable?',2.4)}
-  if(v.kind==='boss'&&v===visitors[2]&&v.x>b.W*.3&&!v.said){v.said=1;say(v,'Who approved the wafel budget?',2.8)}
+  if(v.kind==='boss'&&v===visitors[2]&&v.x>b.W*.3&&!v.said){v.said=1;say(v,'Who approved the snack budget?',2.8)}
   v.el.style.transform=`translate(${v.x}px,${v.y}px)`;v.el.style.zIndex=10+Math.round(v.y);
   v.cv.style.transform=`scaleX(${v.vx<0?-1:1})`;
   v.bub.classList.toggle('l',v.x<80);v.bub.classList.toggle('r',v.x>b.W-130);
@@ -521,7 +521,7 @@ function stepVisitors(dt){
 }
 
 /* hazard tape */
-{const items=['HIGH NRG ZONE','COMPETITORS TURN BACK','SANTA, THIS MEANS YOU','BOSSES TOO','WAFELS INSIDE','NO REFUNDS ON DEFEAT'];
+{const items=['HIGH NRG ZONE','COMPETITORS TURN BACK','SANTA, THIS MEANS YOU','BOSSES TOO','NO SANTAS ALLOWED','NO REFUNDS ON DEFEAT'];
  const one=items.map(t=>`<span>${t}<i>///</i></span>`).join('');document.getElementById('tape').innerHTML=one+one+one+one}
 
 /* intruder alert */
@@ -538,7 +538,7 @@ function stepVisitors(dt){
 
 /* party mode */
 let party=false;
-const PARTY=['WE WON!','Slay.','Told you so.','Santa, you can have our leftover wafels.','Team Boss, we accept raises.','Speech! Speech!','NRG! NRG! NRG!','Pronounced energy, baby.','Put it on the Employee of the month wall.'];
+const PARTY=['WE WON!','Slay.','Told you so.','Santa, you can have our leftover fries.','Team Boss, we accept raises.','Speech! Speech!','NRG! NRG! NRG!','Pronounced energy, baby.','Put it on the Employee of the month wall.'];
 const sign=document.getElementById('sign'),pbtn=document.getElementById('party'),conf=document.getElementById('confetti');
 let bits=[],craf=0;
 function confetti(){
