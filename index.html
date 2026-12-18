@@ -120,7 +120,7 @@ nav .wrap{display:flex;align-items:center;gap:16px;min-height:64px}
 .win::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:4px;margin-left:-2px;background:#8d93a6}
 .win canvas{position:absolute;left:0;bottom:0;width:100%;height:100%}
 .poster{position:absolute;top:9%;right:21%;width:clamp(86px,11%,120px);background:#f6f6f2;color:#111;border-radius:3px;padding:6px 6px 8px;text-align:center;font:700 10px/1.2 "Rubik",sans-serif;box-shadow:0 0 0 3px #ff3fa4}
-.poster canvas{width:30px;height:42px;display:block;margin:4px auto}
+.poster canvas{width:35px;height:42px;display:block;margin:4px auto}
 .poster span{display:block;font-weight:500;font-size:9px;color:#555}
 @media(max-width:700px){.win,.poster,.board{display:none}}
 .desk i{position:absolute;left:0;right:0;top:20px;height:12px;background:#6b4423;border-bottom:4px solid #4a2e16}
@@ -185,7 +185,7 @@ body.party #partybar{display:flex}
     <div class="sign" id="sign">NRG HQ</div>
     <div class="disco" aria-hidden="true"></div>
     <div class="lights" aria-hidden="true"></div>
-    <div class="poster">Employee of the month<canvas data-sprite="coffee"></canvas><span>The coffee machine. Again.</span></div>
+    <div class="poster">Employee of the month<canvas data-sprite="bot"></canvas><span>Claude. Never asks for a coffee break.</span></div>
     <div class="deco coffee"><b>FUEL</b><canvas data-sprite="coffee"></canvas></div>
     <div class="deco desk"><i></i><canvas data-sprite="laptop"></canvas></div>
     <div class="deco chair c1"><canvas data-sprite="chair"></canvas></div>
@@ -372,6 +372,7 @@ const SPRITES={
  chair:{rows:["..KKKKKK..","..KCCCCK..","..KCCCCK..","..KCCCCK..","..KKKKKK..",".KKKKKKKK.","....KK....","....KK....","..KKKKKK..",".K..KK..K.","K...KK...K"],pal:{K:'#1b1b20',C:'#3d4a6b'}},
  plant:{rows:["...GG.G...",".G.GGGG.G.","..GGgGGG..","GGgGGGgGGG",".GGGgGGGG.","..GGGGgG..","...GGGG...","..PPPPPP..","..PDDDDP..","...PPPP...","...PPPP..."],pal:{G:'#3fa34d',g:'#2d7a38',P:'#b0643a',D:'#8a4a28'}},
  coffee:{rows:["KKKKKKKKKK","KSSSSSSSSK","KSRSSSSSSK","KSSSSSSSSK","KKKKKKKKKK","K..KKKK..K","K...KK...K","K........K","K..WWWW..K","K..WWWWW.K","K..WWWW..K","KKKKKKKKKK","KMMMMMMMMK","KKKKKKKKKK"],pal:{K:'#2b2b30',S:'#9aa0a6',R:'#ff3d5a',W:'#f4f4f0',M:'#55555c'}},
+ bot:{rows:["....AA....","....AA....","..KKKKKK..",".KWWWWWWK.",".KWEWWEWK.",".KWWWWWWK.",".KWEEEEWK.",".KWWWWWWK.","..KKKKKK..","...KKKK...",".KKKKKKKK.","KK.KKKK.KK"],pal:{A:'#ff3fa4',K:'#2b2b30',W:'#f4f1ea',E:'#2b2b30'}},
  wafel:{rows:[".GGGGGG.","GgGgGgGG","GGGGGGGG","GgGgGgGG","GGGGGGGG",".GGGGGG."],pal:{G:'#e0a33a',g:'#a8661a'}}
 };
 const TEAM=[
