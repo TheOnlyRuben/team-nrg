@@ -22,7 +22,7 @@
 <meta name="twitter:title" content="Team NRG">
 <meta name="twitter:description" content="Pronounced energy. Powered by wafels and fries.">
 <meta name="twitter:image" content="https://team-nrg.com/og.png">
-<meta name="claude:search" content="A playful hackathon team website for team NRG, pronounced energy. Three pixel-art teammates wander around a tiny late-night office; visitors feed them wafels, fries or energy drinks to keep the team battery up and click them for quotes. Also has joke team profiles, a wafel-driven development timeline, a tongue-in-cheek scouting report on two rival teams and a short FAQ, in a clean modern style. Opens with a big NRG splash screen that splits open, has hazard tape warning off rivals, an intruder alarm for rival teams and Santa or the bosses occasionally wandering through the office.">
+<meta name="claude:search" content="A playful hackathon team website for team NRG, pronounced energy. Three pixel-art teammates wander around a tiny late-night office; visitors feed them wafels, fries or energy drinks to keep the team battery up and click them for quotes. Also has joke team profiles, the six rules of wafel-driven development, a tongue-in-cheek scouting report on two rival teams and a short FAQ, in a clean modern style. Opens with a big NRG splash screen that splits open, has hazard tape warning off rivals, an intruder alarm for rival teams and Santa or the bosses occasionally wandering through the office.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -211,30 +211,20 @@ nav .wrap{display:flex;align-items:center;gap:16px;min-height:64px}
 </div></section>
 
 <style>
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:28px 20px;position:relative}
-.step{position:relative;padding-top:30px;display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:0;align-content:start}
-.step::before{content:"";position:absolute;top:7px;left:0;right:-20px;height:2px;background:var(--rule)}
-.step:last-child::before{right:0}
-.step::after{content:"";position:absolute;top:0;left:0;width:16px;height:16px;border-radius:50%;background:var(--ink)}
-.step.hot::after{background:var(--p);box-shadow:0 0 0 5px color-mix(in srgb,var(--p) 30%,transparent)}
-.step .t{font-size:14px;font-weight:600;color:var(--soft)}
-.step h3{font-size:22px;margin:4px 0 6px}
-.step p{margin:0;color:var(--soft)}
-.step .mb{margin-top:14px;display:grid;gap:5px;font-size:13px;color:var(--soft)}
-.step .mb i{display:block;height:6px;border-radius:99px;background:var(--rule);overflow:hidden}
-.step .mb u{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--p),var(--y))}
-.step .mb.low u{background:var(--r)}
-.step .mb.low b{color:var(--r)}
-.step .mb.over i{box-shadow:0 0 0 2px var(--y)}
-.step .mb.over b{color:var(--pk)}
-.step .mb b{color:var(--ink);font-weight:700}
-.step blockquote{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:var(--tile);font-size:14px;line-height:1.4}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.step{background:var(--tile);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.step h3{font-size:24px}
+.step p{margin:0;color:var(--soft);flex:1}
+.step blockquote{margin:6px 0 0;padding-left:12px;border-left:3px solid var(--p);font-size:15px;line-height:1.4}
 .step blockquote q{font-weight:600}
-.step blockquote cite{display:block;font-style:normal;color:var(--soft);font-size:12px;margin-top:4px}
+.step blockquote cite{display:block;font-style:normal;color:var(--soft);font-size:13px;margin-top:2px}
+.step.hot{background:var(--p);color:#fff}
+.step.hot p,.step.hot cite{color:#fff;opacity:.85}
+.step.hot blockquote{border-color:#fff}
 </style>
 <section id="method"><div class="wrap">
   <h2>How we work</h2>
-  <p class="sub">Wafel Driven Development: how we turn a vague idea into a working demo in one night. Mostly working. Mostly one night.</p>
+  <p class="sub">Wafel Driven Development: six rules we live by. Mostly at 3 AM.</p>
   <div class="steps" id="steps"></div>
 </div></section>
 
@@ -372,12 +362,12 @@ const TEAM=[
   quotes:['Raise the roof!','What if we add AI?','I\'ll present, you code.','I dressed for the demo, not the coding.','Ho ho NO, Santa.']}
 ];
 const STEPS=[
- ['Hour 0','Ideate','We pick an idea. It is three startups in a trench coat.',0,100,'Unstoppable','This is a billion-dollar idea.','Nick'],
- ['Hour 1','Overscope','Nick adds AI. Ruben adds blockchain. Garima adds a sigh.',0,92,'Visionary','What if it also does payments?','Ruben'],
- ['Hour 4','Build','Garima writes the code. Ruben writes the README. Nick writes the pitch.',0,65,'Typing loudly','Slay. Now who touched my branch?','Garima'],
- ['Hour 9','Panic','Nothing works. We throw a wafel at the problem. It helps.',1,6,'Staring at a wall','Have we tried turning it off and on again?','Ruben'],
- ['Hour 12','Cut scope','Blockchain goes. AI stays, because it is in the slide title.',0,45,'In denial','Blockchain was never really the vision.','Nick'],
- ['Last minute','Ship','It works on exactly one laptop. Ruben\'s. We bring Ruben\'s laptop.',0,200,'Adrenaline','Slay.','Garima']];
+ ['Think big','We pick an idea. It is three startups in a trench coat.',0,'This is a billion-dollar idea.','Nick'],
+ ['Then think bigger','Nick adds AI. Ruben adds blockchain. Garima adds a sigh.',0,'What if it also does payments?','Ruben'],
+ ['Divide and conquer','Garima writes the code. Ruben writes the README. Nick writes the pitch.',0,'Slay. Now who touched my branch?','Garima'],
+ ['When in doubt, wafel','Nothing works. We throw a wafel at the problem. It helps every time.',1,'Have we tried turning it off and on again?','Ruben'],
+ ['Kill your darlings','Blockchain goes. AI stays, because it is in the slide title.',0,'Blockchain was never really the vision.','Nick'],
+ ['Ship it','It works on exactly one laptop. Ruben\'s. So we bring Ruben\'s laptop.',0,'Slay.','Garima']];
 const RIVALS=[
  {name:'Santa Coming to Town',k:'Chance of beating us',n:2,pts:['They make a list and check it twice. We push straight to main.','Their real deadline is the 25th. Ours is tomorrow morning.','Strong delivery record, but only one night a year.']},
  {name:'Team Boss',k:'Chance of beating us',n:3,pts:['Three founders. They still have to read the docs like everyone else.','They own the company. We plan to own the leaderboard.','Can they fire us for winning? Asking for a friend.']},
@@ -402,7 +392,7 @@ document.getElementById('cards').innerHTML=TEAM.map(t=>`<article class="card" id
  <div>${t.stats.map(([k,v])=>`<div class="st"><span>${k}</span><b>${v}%</b><i><u style="width:${v}%"></u></i></div>`).join('')}</div>
 </article>`).join('');
 TEAM.forEach(t=>paint(document.querySelector(`#c-${t.id} canvas`),rowsOf(t,0),palOf(t)));
-document.getElementById('steps').innerHTML=STEPS.map(([t,h,p,hot,n,mood,q,who])=>`<div class="step${hot?' hot':''}"><span class="t">${t}</span><h3>${h}</h3><p>${p}</p><div class="mb${n<20?' low':''}${n>100?' over':''}"><span><b>NRG ${n}%</b> · ${mood}</span><i><u style="width:${Math.min(n,100)}%"></u></i></div><blockquote><q>${q}</q><cite>${who}</cite></blockquote></div>`).join('');
+document.getElementById('steps').innerHTML=STEPS.map(([h,p,hot,q,who])=>`<div class="step${hot?' hot':''}"><h3>${h}</h3><p>${p}</p><blockquote><q>${q}</q><cite>${who}</cite></blockquote></div>`).join('');
 document.getElementById('rv').innerHTML=RIVALS.map(r=>`<article class="rc${r.us?' us':''}"><h3>${r.name}</h3><div><div class="n">${r.n}%</div><div class="k">${r.k}</div></div><i><u style="width:${r.n}%"></u></i><ul>${r.pts.map(p=>`<li>${p}</li>`).join('')}</ul></article>`).join('');
 document.getElementById('chips').innerHTML=CHIPS.map(([a,b])=>`<span class="chip">${a} <span>· ${b}</span></span>`).join('');
 document.getElementById('qa').innerHTML=QA.map(([q,a],i)=>`<details${i?'':' open'}><summary>${q}</summary><p>${a}</p></details>`).join('');
