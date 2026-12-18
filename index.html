@@ -395,7 +395,7 @@ const RIVALS=[
  {name:'Team Boss',k:'Chance of beating us',n:3,pts:['Three founders. They still have to read the docs like everyone else.','They own the company. We plan to own the leaderboard.','Can they fire us for winning? Asking for a friend.']},
  {name:'NRG',k:'Chance of winning',n:95,us:1,pts:['Fuelled by fries, not reindeer or equity.','The demo works. On Ruben\'s machine.','The other 5%: battery runs out mid-demo.']}
 ];
-const CHIPS=[['Fries','met mayo'],['Energy drinks','unlimited'],['Stack Overflow','primary source'],['Ctrl+Z','load-bearing']];
+const CHIPS=[['Fries','met mayo'],['Energy drinks','unlimited'],['Claude','actually did the work'],['Stack Overflow','emotional support only'],['Ctrl+Z','load-bearing']];
 const QA=[['Is it pronounced N-R-G?','No. Energy. We will correct you, with energy.'],['What are you building?','Yes.'],['Will it work at the demo?','It works on Ruben\'s machine.'],['Do you have a backup plan?','Garima.'],['Who are you up against?','Santa Coming to Town and Team Boss. See the scouting report above.']];
 
 function paint(cv,rows,pal){cv.width=rows[0].length;cv.height=rows.length;const c=cv.getContext('2d');c.clearRect(0,0,cv.width,cv.height);rows.forEach((r,y)=>{for(let x=0;x<r.length;x++){const k=r[x];if(pal[k]){c.fillStyle=pal[k];c.fillRect(x,y,1,1)}}})}
