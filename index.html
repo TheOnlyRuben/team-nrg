@@ -22,7 +22,7 @@
 <meta name="twitter:title" content="Team NRG">
 <meta name="twitter:description" content="Pronounced energy. Powered by wafels and fries.">
 <meta name="twitter:image" content="https://team-nrg.com/og.png">
-<meta name="claude:search" content="A playful hackathon team website for team NRG, pronounced energy. Three pixel-art teammates wander around a tiny late-night office; visitors feed them wafels, fries or energy drinks to keep the team battery up and click them for quotes. Also has joke team profiles, a wafel-driven development timeline, a tongue-in-cheek scouting report on two rival teams and a short FAQ, in a clean modern style. Opens with a big NRG splash screen that splits open.">
+<meta name="claude:search" content="A playful hackathon team website for team NRG, pronounced energy. Three pixel-art teammates wander around a tiny late-night office; visitors feed them wafels, fries or energy drinks to keep the team battery up and click them for quotes. Also has joke team profiles, a wafel-driven development timeline, a tongue-in-cheek scouting report on two rival teams and a short FAQ, in a clean modern style. Opens with a big NRG splash screen that splits open, has hazard tape warning off rivals, an intruder alarm for rival teams and Santa or the bosses occasionally wandering through the office.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -101,7 +101,7 @@ nav .wrap{display:flex;align-items:center;gap:16px;min-height:64px}
 .say em{font-style:normal;color:var(--soft);font-weight:500}
 .lead{font-size:20px;line-height:1.5;margin:0 0 4px;padding-left:24px;border-left:2px solid var(--rule);color:var(--soft)}
 .lead b{color:var(--ink);font-weight:700;box-shadow:inset 0 -.38em 0 color-mix(in srgb,var(--y) 45%,transparent)}
-#stage{position:relative;height:clamp(340px,52vh,480px);border-radius:20px;overflow:hidden;background:repeating-linear-gradient(90deg,#27305a 0 118px,#232b52 118px 120px);user-select:none;-webkit-user-select:none}
+#stage{position:relative;isolation:isolate;height:clamp(340px,52vh,480px);border-radius:20px;overflow:hidden;background:repeating-linear-gradient(90deg,#27305a 0 118px,#232b52 118px 120px);user-select:none;-webkit-user-select:none}
 #floor{position:absolute;inset:44% 0 0 0;background:repeating-conic-gradient(#5d6577 0 25%,#565e6f 0 50%) 0 0/56px 56px;border-top:8px solid #1a2040}
 .sign{position:absolute;top:9%;left:50%;transform:translateX(-50%);white-space:nowrap;font:800 clamp(26px,4.4vw,42px) "Rubik",sans-serif;color:var(--y);text-shadow:0 0 18px #ffd60a88;padding:2px 18px;border:3px solid var(--y);border-radius:10px;box-shadow:0 0 24px #ffd60a44;animation:flick 6s infinite}
 @keyframes flick{0%,92%,100%{opacity:1}93%{opacity:.4}95%{opacity:1}}
@@ -184,6 +184,15 @@ nav .wrap{display:flex;align-items:center;gap:16px;min-height:64px}
 </div></header>
 
 <style>
+.tape{margin:72px -20px 0;transform:rotate(-2deg);background:#ffd60a;color:#111;overflow:hidden;border-block:10px solid transparent;border-image:repeating-linear-gradient(45deg,#111 0 14px,#ffd60a 14px 28px) 10;box-shadow:0 10px 30px #0003}
+.tape .run{display:flex;width:max-content;animation:tape 28s linear infinite}
+.tape span{font:800 clamp(18px,2.6vw,26px)/1 "Rubik",sans-serif;padding:14px 0;white-space:nowrap;letter-spacing:.02em}
+.tape span i{font-style:normal;margin:0 22px;opacity:.5}
+@keyframes tape{to{transform:translateX(-50%)}}
+</style>
+<div class="tape" aria-label="High NRG zone. Competitors turn back."><div class="run" id="tape"></div></div>
+
+<style>
 #cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
 .card{background:var(--tile);border-radius:20px;padding:24px;display:grid;gap:16px;align-content:start}
 .top{display:flex;gap:16px;align-items:center}
@@ -243,7 +252,41 @@ nav .wrap{display:flex;align-items:center;gap:16px;min-height:64px}
   <p class="sub">Two teams stand between us and glory. With respect, and some wafel crumbs on our shirts, here is the scouting report.</p>
   <div class="rv" id="rv"></div>
   <p class="small">Odds calculated by us, so completely unbiased.</p>
+  <div class="idcheck">
+    <div><h3>Security check</h3><p>Are you on another team? Please identify yourself.</p></div>
+    <div class="idb"><button class="btn" data-who="santa">I'm Santa Coming to Town</button><button class="btn" data-who="boss">I'm Team Boss</button></div>
+  </div>
 </div></section>
+
+<style>
+.idcheck{margin-top:28px;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;background:#111;color:#fff;border-radius:20px;padding:24px 28px}
+.idcheck h3{font-size:24px}.idcheck p{margin:4px 0 0;color:#bdbdc2}
+.idb{display:flex;flex-wrap:wrap;gap:10px}
+.idb .btn{background:#ff4d5e;color:#fff}
+#alert{position:fixed;inset:0;z-index:9000;display:none;place-items:center;text-align:center;color:#fff;padding:24px;animation:siren .5s steps(1) infinite}
+#alert.on{display:grid}
+@keyframes siren{0%{background:#c1121f}50%{background:#7a0010}}
+#alert .box{max-width:760px;display:grid;gap:18px;justify-items:center}
+#alert .beacon{width:84px;height:84px;border-radius:50%;background:radial-gradient(circle,#fff 0 18%,#ff4d5e 19% 60%,#ff4d5e00 61%);box-shadow:0 0 60px 20px #ff4d5e;animation:pulse .5s ease-in-out infinite alternate}
+@keyframes pulse{to{transform:scale(1.25)}}
+#alert h2{font-size:clamp(40px,9vw,96px);font-weight:800;letter-spacing:-.03em;line-height:.9}
+#alert .who{font-size:clamp(18px,2.4vw,24px);font-weight:600;background:#0004;padding:6px 16px;border-radius:99px}
+#alert .roast{font-size:clamp(20px,3vw,30px);font-weight:600;max-width:24ch;margin:0}
+#alert .lvl{font-size:16px;opacity:.85;margin:0}
+#alert .btn{background:#fff;color:#111}
+body.shake{animation:bodyshake .5s linear}
+@keyframes bodyshake{0%,100%{translate:0 0}15%{translate:-12px 4px}30%{translate:10px -6px}45%{translate:-8px 6px}60%{translate:6px -4px}75%{translate:-4px 2px}}
+</style>
+<div id="alert" role="alertdialog" aria-modal="true" aria-labelledby="alert-h">
+  <div class="box">
+    <div class="beacon" aria-hidden="true"></div>
+    <h2 id="alert-h">INTRUDER DETECTED</h2>
+    <div class="who" id="alert-who"></div>
+    <p class="roast" id="alert-roast"></p>
+    <p class="lvl" id="alert-lvl"></p>
+    <button class="btn" id="alert-close">Retreat quietly</button>
+  </div>
+</div>
 
 <style>
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:48px}
@@ -286,11 +329,14 @@ const INK={E:'#1b1b1b',M:'#b4444a',B:'#222',Q:'#ffffff'};
 const HEADS={
  messy:["..H.HH.H.H..","..HHHHHHHH..",".HHHHHHHHHH.","..HSSSSSSH..","..SSESSESS..","..SSSSSSSS..","..DSQQQQSD..","...DDDDDD..."],
  hat:["...WWWWWW...","...WWWWWW...","WWWWWWWWWWWW",".HHSSSSSSHH.",".HSSESSESSH.",".HSSSNSSSSH.",".HHSSLLSSHH.",".HH.SSSS.HH."],
+ santa:["........WW..","....RRRRWW..","...RRRRRR...","..WWWWWWWW..","..SSESSESS..","..SSSSSSSS..","..WWWMMWWW..","...WWWWWW..."],
+ boss:["............","...HHHHHH...","..HHHHHHHH..","..HSSSSSSH..","..SSESSESS..","..SSSSSSSS..","...SSMMSS...","....SSSS...."],
  glasses:["....HHHH....","...HHHHHH...","..HHHHHHHH..","..SSSSSSSS..","..GGGGGGGG..",".SGEGSSGEGS.","..DSSMMSSD..","...DDDDDD..."]
 };
 const BODIES={
  tee:["..TTTTTTTT..",".TTTTTTTTTT.",".STTTTTTTTS.",".STTTTTTTTS."],
  long:[".HTTTTTTTTH.",".HTTTTTTTTH.",".STTTTTTTTS.",".STTTTTTTTS."],
+ santa:["..RRWWWWRR..",".RRRRWWRRRR.",".RKKKGGKKKR.",".SRRRRRRRRS."],
  suit:["..TTXYYXTT..",".TTTXYYXTTT.",".STTTYYTTTS.",".STTTTTTTTS."]
 };
 const LEGS=[["...PPPPPP...","...PP..PP...","...PP..PP...","..BBB..BBB.."],["...PPPPPP...","..PP....PP..",".PP......PP.",".BB......BB."]];
@@ -326,7 +372,7 @@ const QA=[['Is it pronounced N-R-G?','No. Energy. We will correct you, with ener
 
 function paint(cv,rows,pal){cv.width=rows[0].length;cv.height=rows.length;const c=cv.getContext('2d');c.clearRect(0,0,cv.width,cv.height);rows.forEach((r,y)=>{for(let x=0;x<r.length;x++){const k=r[x];if(pal[k]){c.fillStyle=pal[k];c.fillRect(x,y,1,1)}}})}
 const rowsOf=(t,f)=>[...HEADS[t.head],...BODIES[t.body],...LEGS[f]];
-const palOf=t=>({...INK,H:t.hair,S:t.skin,T:t.shirt,P:t.pants,D:t.beard,G:'#111',W:t.hat,L:t.lips,N:t.ring,X:t.collar,Y:t.tie});
+const palOf=t=>t.pal?{...INK,...t.pal}:({...INK,H:t.hair,S:t.skin,T:t.shirt,P:t.pants,D:t.beard,G:'#111',W:t.hat,L:t.lips,N:t.ring,X:t.collar,Y:t.tie});
 document.querySelectorAll('[data-sprite]').forEach(cv=>{const s=SPRITES[cv.dataset.sprite];paint(cv,s.rows,s.pal)});
 {const cv=document.getElementById('sky');if(cv){cv.width=64;cv.height=30;const c=cv.getContext('2d');let r=7;const R=()=>(r=(r*9301+49297)%233280)/233280;
  c.fillStyle='#f4f1d0';c.fillRect(50,4,4,4);c.fillRect(51,3,2,6);c.fillRect(49,5,6,2);
@@ -400,7 +446,7 @@ function frame(now){
   d.cv.style.transform=asleep?'rotate(90deg) translateX(18px)':`scaleX(${d.dir})`;
   if(d.bt>0){d.bt-=dt;if(d.bt<=0)d.bub.classList.remove('on')}
  });
- ui();requestAnimationFrame(frame);
+ stepVisitors(dt);ui();requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
 
@@ -408,6 +454,59 @@ const FOOD={
  wafel:{gain:25,call:'WAFEL!',eat:['NOM. +25%','mine. all mine.','Liège quality.','sugar.exe running']},
  fries:{gain:30,call:'FRIETJES!',eat:['met mayo, obviously','+30%. Belgian fuel.','frietkot quality','salt in the keyboard, worth it']}
 };
+/* visitors: Santa spies, Team Boss does a walk-by */
+const SANTA={head:'santa',body:'santa',pal:{R:'#d62828',W:'#ffffff',S:'#f1c7a8',K:'#111111',G:'#ffd60a',P:'#d62828',B:'#111111'}};
+const bossT=h=>({head:'boss',body:'suit',pal:{H:h,S:'#efc3a2',T:'#3a3f4b',X:'#ffffff',Y:'#c1121f',P:'#3a3f4b',B:'#111111'}});
+let visitors=[],vt=14,vk=0;
+function spawn(kind){
+ if(visitors.length)return;
+ const b=bounds(),mk=(t,name,x,y,vx)=>{const el=document.createElement('div');el.className='dude';el.innerHTML=`<div class="bubble"></div><span class="tag">${name}</span><canvas></canvas>`;stage.append(el);
+  const v={t,el,cv:el.querySelector('canvas'),bub:el.querySelector('.bubble'),x,y,vx,f:0,ft:0,bt:0,kind,wait:0};paint(v.cv,rowsOf(t,0),palOf(t));el.addEventListener('click',()=>flee(v));visitors.push(v);return v};
+ if(kind==='santa'){
+  const v=mk(SANTA,'Santa',b.W+20,b.y0+(b.y1-b.y0)*.4,-55);v.stop=b.W*.72;
+ }else{
+  const y=b.y0+(b.y1-b.y0)*.55;['#8a8f98','#2b2b2b','#6b4a2e'].forEach((h,i)=>{const v=mk(bossT(h),'Team Boss',-60-i*62,y,38);if(i)v.el.querySelector('.tag').remove()});
+  const v=visitors[0];say(v,'Love the energy.',3);
+ }
+ const awake=dudes.filter(()=>energy>0);
+ setTimeout(()=>{if(energy<=0)return;const lines=kind==='santa'?['SPY!','Is that… Santa?','He is checking our list!']:['LOOK BUSY!','Act natural.','Hide the wafels!'];dudes.forEach((d,i)=>say(d,lines[i%3],2.4))},kind==='santa'?1400:600);
+}
+function flee(v){if(v.kind==='santa'){v.vx=260;v.wait=0;v.stop=null;say(v,'ho ho NO',1.6)}}
+function stepVisitors(dt){
+ const b=bounds();vt-=dt;
+ if(vt<0&&!reduce){vt=26+Math.random()*14;spawn(vk++%2?'boss':'santa')}
+ visitors.forEach(v=>{
+  if(v.stop!=null&&v.x<=v.stop){v.vx=0;v.wait=v.wait||3;v.stop=null;say(v,rnd(['Just making a list.','Nice code. Naughty code.','Ho ho… how does this work?']),2.6)}
+  if(v.vx===0&&v.wait>0){v.wait-=dt;if(v.wait<=0){v.vx=200;say(v,'ho ho NO',1.4)}}
+  if(v.vx!==0){v.x+=v.vx*dt;v.ft+=dt*Math.abs(v.vx)/40;if(v.ft>.17){v.ft=0;v.f^=1;paint(v.cv,rowsOf(v.t,v.f),palOf(v.t))}}
+  if(v.kind==='boss'&&v===visitors[1]&&v.x>b.W*.45&&!v.said){v.said=1;say(v,'Is this billable?',2.4)}
+  if(v.kind==='boss'&&v===visitors[2]&&v.x>b.W*.3&&!v.said){v.said=1;say(v,'Who approved the wafel budget?',2.8)}
+  v.el.style.transform=`translate(${v.x}px,${v.y}px)`;v.el.style.zIndex=10+Math.round(v.y);
+  v.cv.style.transform=`scaleX(${v.vx<0?-1:1})`;
+  v.bub.classList.toggle('l',v.x<80);v.bub.classList.toggle('r',v.x>b.W-130);
+  if(v.bt>0){v.bt-=dt;if(v.bt<=0)v.bub.classList.remove('on')}
+ });
+ const gone=visitors.filter(v=>v.x>b.W+80||v.x<-260&&v.vx<0);gone.forEach(v=>v.el.remove());
+ if(visitors.length&&visitors.every(v=>v.x>b.W+60)){visitors.forEach(v=>v.el.remove());visitors=[]}
+ else visitors=visitors.filter(v=>!gone.includes(v));
+}
+
+/* hazard tape */
+{const items=['HIGH NRG ZONE','COMPETITORS TURN BACK','SANTA, THIS MEANS YOU','BOSSES TOO','WAFELS INSIDE','NO REFUNDS ON DEFEAT'];
+ const one=items.map(t=>`<span>${t}<i>///</i></span>`).join('');document.getElementById('tape').innerHTML=one+one+one+one}
+
+/* intruder alert */
+{const A=document.getElementById('alert'),who=document.getElementById('alert-who'),ro=document.getElementById('alert-roast'),lv=document.getElementById('alert-lvl'),cl=document.getElementById('alert-close');
+ const R={santa:{name:'Team: Santa Coming to Town',lines:['We have seen your list. You are on the naughty one.','You work one night a year. We work one night, period.','Your elves cannot code. We checked.'],lvl:'Threat level: festive but harmless'},
+  boss:{name:'Team: Team Boss',lines:['You may sign our paychecks. You will not sign this win.','Please step away from the leaderboard and back to the org chart.','Nice try. Even founders have to read the docs.'],lvl:'Threat level: technically our employers, so… respectfully'}};
+ let last=null;
+ const open=k=>{const r=R[k];who.textContent=r.name;ro.textContent=rnd(r.lines);lv.textContent=r.lvl;A.classList.add('on');document.body.classList.remove('shake');void document.body.offsetWidth;document.body.classList.add('shake');last=document.activeElement;cl.focus();
+  if(!reduce){spawn(k)}};
+ const close=()=>{A.classList.remove('on');last?.focus?.()};
+ document.querySelectorAll('[data-who]').forEach(b=>b.addEventListener('click',()=>open(b.dataset.who)));
+ cl.addEventListener('click',close);addEventListener('keydown',e=>{if(e.key==='Escape'&&A.classList.contains('on'))close()});
+}
+
 const wake=()=>{if(energy<=0){energy=6;dudes.forEach(d=>{d.bt=0;d.bub.classList.remove('on');pick(d)})}};
 const drop=kind=>{
  wake();
