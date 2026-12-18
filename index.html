@@ -22,7 +22,7 @@
 <meta name="twitter:title" content="Team NRG">
 <meta name="twitter:description" content="Pronounced energy. Powered by wafels and fries.">
 <meta name="twitter:image" content="https://team-nrg.com/og.png">
-<meta name="claude:search" content="A playful hackathon team website for team NRG, pronounced energy. Three pixel-art teammates wander around a tiny late-night office; visitors feed them wafels, fries or energy drinks to keep the team battery up and click them for quotes. Also has joke team profiles, a wafel-driven development timeline, a tongue-in-cheek scouting report on two rival teams and a short FAQ, in a clean modern style.">
+<meta name="claude:search" content="A playful hackathon team website for team NRG, pronounced energy. Three pixel-art teammates wander around a tiny late-night office; visitors feed them wafels, fries or energy drinks to keep the team battery up and click them for quotes. Also has joke team profiles, a wafel-driven development timeline, a tongue-in-cheek scouting report on two rival teams and a short FAQ, in a clean modern style. Opens with a big NRG splash screen that splits open.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -45,6 +45,35 @@ mark{background:var(--y);color:#111;padding:0 .15em;border-radius:3px}
 </style>
 </head>
 <body id="top">
+
+<style>
+#intro{position:fixed;inset:0;z-index:9999;pointer-events:auto;cursor:pointer;animation:introGone 0s linear 2.25s forwards}
+#intro .half{position:absolute;left:0;right:0;height:50%;overflow:hidden;background:#ffd60a;will-change:transform}
+#intro .up{top:0;animation:openUp .65s cubic-bezier(.7,0,.2,1) 1.55s forwards}
+#intro .down{bottom:0;animation:openDown .65s cubic-bezier(.7,0,.2,1) 1.55s forwards}
+#intro .face{position:absolute;left:0;right:0;height:100vh;height:100dvh;display:grid;place-items:center;align-content:center;gap:2vh;color:#111113;font-family:"Rubik",system-ui,sans-serif}
+#intro .up .face{top:0}
+#intro .down .face{bottom:0}
+#intro .word{font-weight:800;font-size:min(42vw,62vh);line-height:.8;letter-spacing:-.05em;animation:slam .5s cubic-bezier(.2,1.6,.4,1) both,shake .35s linear .5s both}
+#intro .tagline{font-weight:600;font-size:clamp(16px,2.6vw,26px);opacity:0;animation:fadeUp .4s ease-out .75s forwards}
+#intro .flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;animation:flash .35s ease-out .45s}
+@keyframes slam{0%{transform:scale(4) rotate(-8deg);opacity:0;filter:blur(12px)}70%{opacity:1;filter:blur(0)}100%{transform:scale(1) rotate(-3deg);opacity:1}}
+@keyframes shake{0%,100%{translate:0 0}20%{translate:-14px 6px}40%{translate:12px -8px}60%{translate:-8px 4px}80%{translate:6px -2px}}
+@keyframes flash{0%{opacity:.85}100%{opacity:0}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes openUp{to{transform:translateY(-101%)}}
+@keyframes openDown{to{transform:translateY(101%)}}
+@keyframes introGone{to{visibility:hidden;pointer-events:none}}
+#intro.skip .up{animation:openUp .35s cubic-bezier(.7,0,.2,1) forwards}
+#intro.skip .down{animation:openDown .35s cubic-bezier(.7,0,.2,1) forwards}
+#intro.skip{animation:introGone 0s linear .4s forwards}
+@media (prefers-reduced-motion:reduce){#intro{display:none}}
+</style>
+<div id="intro" aria-hidden="true">
+  <div class="half up"><div class="face"><div class="word">NRG</div><div class="tagline">Pronounced energy.</div></div></div>
+  <div class="half down"><div class="face"><div class="word">NRG</div><div class="tagline">Pronounced energy.</div></div></div>
+  <div class="flash"></div>
+</div>
 
 <style>
 nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
@@ -225,6 +254,9 @@ footer b{color:var(--ink)}
 </style>
 <footer><div class="wrap"><span><b>NRG</b> · Nick, Ruben &amp; Garima</span><span>Built at 3 AM, obviously.</span></div></footer>
 
+<script>
+{const i=document.getElementById('intro');if(i){const done=()=>i.remove();const skip=()=>{if(!i.classList.contains('skip')){i.classList.add('skip');setTimeout(done,450)}};i.addEventListener('click',skip);addEventListener('keydown',skip,{once:true});setTimeout(done,2400)}}
+</script>
 <script>
 {
 const INK={E:'#1b1b1b',M:'#b4444a',B:'#222',Q:'#ffffff'};
