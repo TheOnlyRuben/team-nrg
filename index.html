@@ -22,7 +22,7 @@
 <meta name="twitter:title" content="Team NRG">
 <meta name="twitter:description" content="Pronounced energy. Powered by wafels and fries.">
 <meta name="twitter:image" content="https://team-nrg.com/og.png">
-<meta name="claude:search" content="A playful hackathon team website for team NRG, pronounced energy. Three pixel-art teammates wander around a tiny late-night office; visitors feed them wafels, fries or energy drinks to keep the team battery up and click them for quotes. Also has joke team profiles, the three rules of wafel-driven development, a tongue-in-cheek scouting report on two rival teams and a short FAQ, in a clean modern style. Opens with a big NRG splash screen that splits open, has hazard tape warning off rivals, an intruder alarm for rival teams and Santa or the bosses occasionally wandering through the office.">
+<meta name="claude:search" content="A playful hackathon team website for team NRG, pronounced energy. Three pixel-art teammates wander around a tiny late-night office; visitors feed them wafels, fries or energy drinks to keep the team battery up and click them for quotes. Also has joke team profiles, the three rules of wafel-driven development, a tongue-in-cheek scouting report on two rival teams and a short FAQ, in a clean modern style. Opens with a big NRG splash screen that splits open, has a party mode with confetti and a disco ball previewing the victory, has hazard tape warning off rivals, an intruder alarm for rival teams and Santa or the bosses occasionally wandering through the office.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -152,6 +152,25 @@ nav .wrap{display:flex;align-items:center;gap:16px;min-height:64px}
 .btn:hover{filter:brightness(.95)}
 .btn:active{transform:scale(.97)}
 #status{width:100%;margin:0;color:var(--soft);font-size:15px}
+.btn.party{background:linear-gradient(90deg,var(--p),var(--y));color:#111}
+body.party .btn.party{background:#111;color:#fff}
+.linkbtn{background:none;border:0;padding:0;font:inherit;font-weight:600;color:var(--pk);text-decoration:underline;text-underline-offset:3px;min-height:auto}
+.disco{position:absolute;top:0;left:50%;width:44px;height:44px;margin-left:-22px;border-radius:50%;background:repeating-conic-gradient(#f4f4f4 0 12deg,#9aa0a6 12deg 24deg);box-shadow:0 0 30px #fff9,0 0 60px #ff3fa477;display:none;z-index:4;animation:spin 1.6s linear infinite}
+.disco::before{content:"";position:absolute;left:50%;top:-40px;width:2px;height:40px;background:#aaa}
+.lights{position:absolute;inset:0;pointer-events:none;display:none;z-index:5;mix-blend-mode:screen;opacity:.38;background:conic-gradient(from 150deg at 50% 0%,transparent 0 6deg,#ff3fa4 6deg 14deg,transparent 14deg 22deg,#ffd60a 22deg 30deg,transparent 30deg 38deg,#3fb6ff 38deg 46deg,transparent 46deg 54deg,#ff3fa4 54deg 60deg,transparent 60deg);animation:sweep 2.4s ease-in-out infinite alternate}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes sweep{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+body.party .disco,body.party .lights{display:block}
+body.party .win{visibility:hidden}
+body.party .sign{top:22%;color:#fff;border-color:var(--p);text-shadow:0 0 18px var(--p);box-shadow:0 0 30px #ff3fa488;animation:flick .4s infinite}
+body.party #stage{box-shadow:0 0 0 4px var(--p),0 0 60px #ff3fa466}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:8500;display:none}
+body.party #confetti{display:block}
+#partybar{position:fixed;left:50%;top:78px;transform:translateX(-50%);z-index:8600;display:none;align-items:center;gap:14px;background:#111;color:#fff;padding:10px 10px 10px 20px;border-radius:99px;box-shadow:0 10px 40px #0006;max-width:calc(100% - 24px);font-weight:600;font-size:15px}
+#partybar span b{color:var(--y)}
+#partybar .btn{background:var(--p);color:#fff;flex:none}
+body.party #partybar{display:flex}
+@media(max-width:600px){#partybar{font-size:13px}}
 </style>
 <header class="hero"><div class="wrap">
   <div class="intro">
@@ -163,7 +182,9 @@ nav .wrap{display:flex;align-items:center;gap:16px;min-height:64px}
     <div id="floor"></div>
     <div class="board">TODO:<br>☐ everything<br><s>☐ sleep</s></div>
     <div class="win"><canvas id="sky"></canvas></div>
-    <div class="sign">NRG HQ</div>
+    <div class="sign" id="sign">NRG HQ</div>
+    <div class="disco" aria-hidden="true"></div>
+    <div class="lights" aria-hidden="true"></div>
     <div class="poster">Employee of the month<canvas data-sprite="wafel"></canvas><span>The wafel. Again.</span></div>
     <div class="deco coffee"><b>FUEL</b><canvas data-sprite="coffee"></canvas></div>
     <div class="deco desk"><i></i><canvas data-sprite="laptop"></canvas></div>
@@ -177,6 +198,7 @@ nav .wrap{display:flex;align-items:center;gap:16px;min-height:64px}
     <div class="bat"><span>Team battery</span><div class="cell" role="meter" aria-label="Team energy" aria-valuemin="0" aria-valuemax="100" id="meter"><div id="lvl"></div></div><span id="pct">100%</span></div>
     <button class="btn" id="feed">Throw a wafel</button>
     <button class="btn" id="fries">Throw fries</button>
+    <button class="btn party" id="party" aria-pressed="false">Party mode</button>
     <button class="btn alt" id="drink">Energy drink</button>
     <p id="status">Fully charged. Dangerously optimistic.</p>
   </div>
@@ -251,7 +273,7 @@ nav .wrap{display:flex;align-items:center;gap:16px;min-height:64px}
   <h2>The competition</h2>
   <p class="sub">Two teams stand between us and glory. With respect, and some wafel crumbs on our shirts, here is the scouting report.</p>
   <div class="rv" id="rv"></div>
-  <p class="small">Odds calculated by us, so completely unbiased.</p>
+  <p class="small">Odds calculated by us, so completely unbiased. <button class="linkbtn" id="tease">Preview our victory party →</button></p>
   <div class="idcheck">
     <div><h3>Security check</h3><p>Are you on another team? Please identify yourself.</p></div>
     <div class="idb"><button class="btn" data-who="santa">I'm Santa Coming to Town</button><button class="btn" data-who="boss">I'm Team Boss</button></div>
@@ -320,6 +342,8 @@ footer b{color:var(--ink)}
 </style>
 <footer><div class="wrap"><span><b>NRG</b> · Nick, Ruben &amp; Garima</span><span>Built at 3 AM, obviously.</span></div></footer>
 
+<canvas id="confetti" aria-hidden="true"></canvas>
+<div id="partybar" role="status"><span><b>Victory party preview.</b> Santa and Team Boss, get used to this view.</span><button class="btn" id="partyoff">Stop the party</button></div>
 <script>
 {const i=document.getElementById('intro');if(i){const done=()=>i.remove();const skip=()=>{if(!i.classList.contains('skip')){i.classList.add('skip');setTimeout(done,450)}};i.addEventListener('click',skip);addEventListener('keydown',skip,{once:true});setTimeout(done,2400)}}
 </script>
@@ -417,9 +441,9 @@ const LOW=['need… wafel…','is it 9 AM yet?','my code is compiling. so am I.'
 const HYPER=['I CAN HEAR COLOURS','LET\'S REWRITE IT IN RUST','SLEEP IS A BUG','I TYPED 900 WPM','WHO TURNED UP THE FPS'];
 
 function ui(){
- const p=Math.round(energy);lvl.style.width=p+'%';lvl.style.setProperty('--bw',(p?10000/p:100)+'%');pct.textContent=p+'%';meter.setAttribute('aria-valuenow',p);
+ const p=Math.round(energy);lvl.style.width=p+'%';lvl.style.setProperty('--bw',(p?10000/p:100)+'%');pct.textContent=party?'∞':p+'%';meter.setAttribute('aria-valuenow',p);
  lvl.style.opacity=energy>20?1:.55+.45*Math.abs(Math.sin(performance.now()/250));
- const b=MSG.findIndex(([m])=>energy>=m);if(b!==bucket){bucket=b;status.textContent=MSG[b][1]}
+ const b=party?-2:MSG.findIndex(([m])=>energy>=m);if(b!==bucket){bucket=b;status.textContent=party?'Battery: infinite. Ego: also infinite.':MSG[b][1]}
 }
 function eat(d){
  const f=FOOD[wafel.kind];energy=Math.min(100,energy+f.gain);wafel.el.remove();wafel=null;
@@ -428,12 +452,13 @@ function eat(d){
 }
 function frame(now){
  const dt=Math.min(.05,(now-last)/1000);last=now;
- energy=Math.max(0,energy-dt*1.15);jitter=Math.max(0,jitter-dt);
+ energy=party?100:Math.max(0,energy-dt*1.15);jitter=Math.max(0,jitter-dt);
  const b=bounds(),asleep=energy<=0,sp=(28+energy*.75)*(jitter>0?2.3:1);
  chat-=dt;
- if(chat<0){chat=5+Math.random()*5;const d=rnd(dudes);if(d.bt<=0&&!asleep)say(d,jitter>0?rnd(HYPER):energy<25?rnd(LOW):rnd(d.t.quotes))}
+ if(chat<0){chat=5+Math.random()*5;const d=rnd(dudes);if(d.bt<=0&&!asleep)say(d,party?rnd(PARTY):jitter>0?rnd(HYPER):energy<25?rnd(LOW):rnd(d.t.quotes))}
  dudes.forEach(d=>{
   if(asleep){if(d.bt<=0)say(d,'zzz…',99)}
+  else if(party){d.ft+=dt;if(d.ft>.22){d.ft=0;d.f^=1;drawDude(d);if(Math.random()<.35)d.dir*=-1}}
   else if(!reduce){
    let tx=d.tx,ty=d.ty;
    if(wafel){tx=Math.min(b.x1,Math.max(b.x0,wafel.x-8));ty=Math.min(b.y1,Math.max(b.y0,wafel.y-46))}
@@ -445,7 +470,8 @@ function frame(now){
   }
   d.x=Math.min(b.x1,Math.max(b.x0,d.x));d.y=Math.min(b.y1,Math.max(b.y0,d.y));
   const jx=jitter>0?(Math.random()*2-1)*1.5:0;
-  d.el.style.transform=`translate(${d.x+jx}px,${d.y}px)`;d.bub.classList.toggle('l',d.x<80);d.bub.classList.toggle('r',d.x>b.W-130);d.el.style.zIndex=10+Math.round(d.y);
+  const hop=party&&!reduce?Math.abs(Math.sin(now/140+d.i*1.7))*14:0;
+  d.el.style.transform=`translate(${d.x+jx}px,${d.y-hop}px)`;d.bub.classList.toggle('l',d.x<80);d.bub.classList.toggle('r',d.x>b.W-130);d.el.style.zIndex=10+Math.round(d.y);
   d.cv.style.transform=asleep?'rotate(90deg) translateX(18px)':`scaleX(${d.dir})`;
   if(d.bt>0){d.bt-=dt;if(d.bt<=0)d.bub.classList.remove('on')}
  });
@@ -477,7 +503,7 @@ function spawn(kind){
 function flee(v){if(v.kind==='santa'){v.vx=260;v.wait=0;v.stop=null;say(v,'ho ho NO',1.6)}}
 function stepVisitors(dt){
  const b=bounds();vt-=dt;
- if(vt<0&&!reduce){vt=26+Math.random()*14;spawn(vk++%2?'boss':'santa')}
+ if(vt<0&&!reduce&&!party){vt=26+Math.random()*14;spawn(vk++%2?'boss':'santa')}
  visitors.forEach(v=>{
   if(v.stop!=null&&v.x<=v.stop){v.vx=0;v.wait=v.wait||3;v.stop=null;say(v,rnd(['Just making a list.','Nice code. Naughty code.','Ho ho… how does this work?']),2.6)}
   if(v.vx===0&&v.wait>0){v.wait-=dt;if(v.wait<=0){v.vx=200;say(v,'ho ho NO',1.4)}}
@@ -509,6 +535,31 @@ function stepVisitors(dt){
  document.querySelectorAll('[data-who]').forEach(b=>b.addEventListener('click',()=>open(b.dataset.who)));
  cl.addEventListener('click',close);addEventListener('keydown',e=>{if(e.key==='Escape'&&A.classList.contains('on'))close()});
 }
+
+/* party mode */
+let party=false;
+const PARTY=['WE WON!','Slay.','Told you so.','Santa, you can have our leftover wafels.','Team Boss, we accept raises.','Speech! Speech!','NRG! NRG! NRG!','Pronounced energy, baby.','Put it on the Employee of the month wall.'];
+const sign=document.getElementById('sign'),pbtn=document.getElementById('party'),conf=document.getElementById('confetti');
+let bits=[],craf=0;
+function confetti(){
+ const c=conf.getContext('2d'),dpr=Math.min(2,devicePixelRatio||1),W=innerWidth,H=innerHeight;
+ if(conf.width!==W*dpr){conf.width=W*dpr;conf.height=H*dpr}
+ c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W,H);
+ while(bits.length<140)bits.push({x:Math.random()*W,y:-20-Math.random()*H,vx:(Math.random()-.5)*60,vy:80+Math.random()*120,r:Math.random()*6,vr:(Math.random()-.5)*8,w:6+Math.random()*6,h:8+Math.random()*8,c:rnd(['#ffd60a','#ff3fa4','#ffffff','#3fb6ff','#111113'])});
+ bits.forEach(p=>{p.x+=p.vx/60;p.y+=p.vy/60;p.r+=p.vr/60;if(p.y>H+20){p.y=-20;p.x=Math.random()*W}
+  c.save();c.translate(p.x,p.y);c.rotate(p.r);c.fillStyle=p.c;c.fillRect(-p.w/2,-p.h/2,p.w,p.h*Math.abs(Math.cos(p.r*2)));c.restore()});
+ craf=party?requestAnimationFrame(confetti):0;
+}
+function setParty(on){
+ party=on;document.body.classList.toggle('party',on);pbtn.setAttribute('aria-pressed',on);pbtn.textContent=on?'Stop the party':'Party mode';
+ sign.textContent=on?'NRG WINS':'NRG HQ';bucket=-1;
+ if(on){wake();energy=100;if(wafel){wafel.el.remove();wafel=null}const l=[...PARTY].sort(()=>Math.random()-.5);dudes.forEach((d,i)=>say(d,l[i],2.6));chat=1.5;if(!reduce&&!craf){bits=[];confetti()}}
+ else{conf.getContext('2d').clearRect(0,0,conf.width,conf.height);dudes.forEach(d=>{d.bt=0;d.bub.classList.remove('on');pick(d)})}
+}
+pbtn.addEventListener('click',()=>setParty(!party));
+document.getElementById('partyoff').addEventListener('click',()=>setParty(false));
+document.getElementById('tease').addEventListener('click',()=>{setParty(true);stage.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&party&&!document.getElementById('alert').classList.contains('on'))setParty(false)});
 
 const wake=()=>{if(energy<=0){energy=6;dudes.forEach(d=>{d.bt=0;d.bub.classList.remove('on');pick(d)})}};
 const drop=kind=>{
